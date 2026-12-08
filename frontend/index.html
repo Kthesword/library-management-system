@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraVault — Library Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Nav -->
+  <nav class="glass-nav">
+    <div class="nav-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+      </svg>
+      LibraVault
+    </div>
+    <div class="nav-stats" id="navStats"></div>
+  </nav>
+
+  <main class="main-content">
+    <div class="hero">
+      <h1>Library Management</h1>
+      <p>Manage books and members with a modern interface</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="books">📚 Books</button>
+      <button class="tab-btn" data-tab="members">👥 Members</button>
+      <button class="tab-btn" data-tab="borrow">🔄 Borrow/Return</button>
+    </div>
+
+    <!-- Books Tab -->
+    <div class="tab-content active" id="tab-books">
+      <div class="glass-card">
+        <div class="form-title"><span class="dot"></span> Add New Book</div>
+        <div class="input-row">
+          <input type="number" id="bookId" placeholder="ID" class="input-sm"/>
+          <input type="text" id="bookTitle" placeholder="Title" class="input-lg"/>
+          <input type="text" id="bookAuthor" placeholder="Author" class="input-md"/>
+          <button class="btn-add" onclick="addBook()">+ Add</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="available">Available</button>
+        <button class="filter-btn" data-filter="borrowed">Borrowed</button>
+        <span class="count-badge" id="bookCount"></span>
+      </div>
+
+      <div id="bookList" class="item-list"></div>
+    </div>
+
+    <!-- Members Tab -->
+    <div class="tab-content" id="tab-members">
+      <div class="glass-card">
+        <div class="form-title"><span class="dot"></span> Register Member</div>
+        <div class="input-row">
+          <input type="number" id="memberId" placeholder="ID" class="input-sm"/>
+          <input type="text" id="memberName" placeholder="Full Name" class="input-lg"/>
+          <button class="btn-add" onclick="addMember()">+ Register</button>
+        </div>
+      </div>
+      <div id="memberList" class="item-list"></div>
+    </div>
+
+    <!-- Borrow/Return Tab -->
+    <div class="tab-content" id="tab-borrow">
+      <div class="glass-card">
+        <div class="form-title"><span class="dot"></span> Borrow a Book</div>
+        <div class="input-row">
+          <input type="number" id="borrowBookId" placeholder="Book ID" class="input-md"/>
+          <input type="number" id="borrowMemberId" placeholder="Member ID" class="input-md"/>
+          <button class="btn-add" onclick="borrowBook()">📖 Borrow</button>
+        </div>
+      </div>
+      <div class="glass-card" style="margin-top:14px">
+        <div class="form-title"><span class="dot dot-green"></span> Return a Book</div>
+        <div class="input-row">
+          <input type="number" id="returnBookId" placeholder="Book ID" class="input-md"/>
+          <input type="number" id="returnMemberId" placeholder="Member ID" class="input-md"/>
+          <button class="btn-add btn-return" onclick="returnBook()">↩ Return</button>
+        </div>
+      </div>
+      <div id="actionLog" class="item-list"></div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Chat FAB -->
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+    </svg>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" id="chatWindow" style="display:none">
+    <div class="chat-head">
+      <span>📚 LibraVault AI</span>
+      <button onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+    <div class="chat-foot">
+      <input id="chatInput" placeholder="Ask about the library..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button onclick="sendChat()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
